@@ -4,6 +4,8 @@ import { defineConfig } from 'cf/config'
 export default defineConfig({
     worker: {
         name: 'conrados-dev',
+        domains: ['conrados.dev'],
+        previewUrls: true, // for pull requests
         compatibilityDate: '2026-12-01'
     }
 })
