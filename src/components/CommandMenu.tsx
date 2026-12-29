@@ -49,15 +49,17 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
                 href: '/',
                 section: 'Pages',
                 keywords: 'home index landing'
-            },
-            {
+            }
+        ]
+        if (posts.length > 0) {
+            pages.push({
                 id: 'writing',
                 title: 'Writing',
                 href: '/writing',
                 section: 'Pages',
                 keywords: 'writing blog posts articles'
-            }
-        ]
+            })
+        }
         const postItems: CommandItem[] = posts.map((p) => ({
             id: p.slug,
             title: p.title,
@@ -273,7 +275,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
 
                     {/* Panel */}
                     <motion.div
-                        className="border-border bg-background relative mx-4 w-full max-w-lg overflow-hidden rounded-xl border shadow-lg"
+                        className="border-border bg-background relative mx-4 w-full max-w-lg overflow-hidden border shadow-lg"
                         initial={{ opacity: 0, scale: 0.96, y: -8 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.96, y: -8 }}
@@ -319,7 +321,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
                         >
                             {highlight && (
                                 <motion.div
-                                    className="bg-foreground/[0.06] pointer-events-none absolute inset-x-2 rounded-lg"
+                                    className="bg-foreground/[0.06] pointer-events-none absolute inset-x-2"
                                     animate={{
                                         top: highlight.top,
                                         height: highlight.height
@@ -345,48 +347,45 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
                                         >
                                             {section}
                                         </div>
-                                        {entries.map(
-                                            ({ item, flatIndex }) => (
-                                                <div
-                                                    key={item.id}
-                                                    ref={(el) => {
-                                                        if (el)
-                                                            itemRefs.current.set(
-                                                                flatIndex,
-                                                                el
-                                                            )
-                                                        else
-                                                            itemRefs.current.delete(
-                                                                flatIndex
-                                                            )
-                                                    }}
-                                                    role="option"
-                                                    aria-selected={
-                                                        activeIndex ===
-                                                        flatIndex
-                                                    }
-                                                    onMouseEnter={() => {
-                                                        if (pointerMovedRef.current)
-                                                            setActiveIndex(
-                                                                flatIndex
-                                                            )
-                                                    }}
-                                                    onClick={() =>
-                                                        handleSelect(item)
-                                                    }
-                                                    className="relative cursor-pointer rounded-lg px-3 py-2.5"
-                                                >
-                                                    <span className="text-foreground relative z-10 text-sm font-medium">
-                                                        {item.title}
-                                                    </span>
-                                                    {item.subtitle && (
-                                                        <p className="text-muted-foreground relative z-10 mt-0.5 line-clamp-1 text-xs">
-                                                            {item.subtitle}
-                                                        </p>
-                                                    )}
-                                                </div>
-                                            )
-                                        )}
+                                        {entries.map(({ item, flatIndex }) => (
+                                            <div
+                                                key={item.id}
+                                                ref={(el) => {
+                                                    if (el)
+                                                        itemRefs.current.set(
+                                                            flatIndex,
+                                                            el
+                                                        )
+                                                    else
+                                                        itemRefs.current.delete(
+                                                            flatIndex
+                                                        )
+                                                }}
+                                                role="option"
+                                                aria-selected={
+                                                    activeIndex === flatIndex
+                                                }
+                                                onMouseEnter={() => {
+                                                    if (pointerMovedRef.current)
+                                                        setActiveIndex(
+                                                            flatIndex
+                                                        )
+                                                }}
+                                                onClick={() =>
+                                                    handleSelect(item)
+                                                }
+                                                className="relative cursor-pointer px-3 py-2.5"
+                                            >
+                                                <span className="text-foreground relative z-10 text-sm font-medium">
+                                                    {item.title}
+                                                </span>
+                                                {item.subtitle && (
+                                                    <p className="text-muted-foreground relative z-10 mt-0.5 line-clamp-1 text-xs">
+                                                        {item.subtitle}
+                                                    </p>
+                                                )}
+                                            </div>
+                                        ))}
                                     </div>
                                 ))
                             )}
@@ -397,19 +396,19 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
                         {/* Footer hints */}
                         <div className="text-muted-foreground flex items-center gap-4 px-4 py-2.5 text-xs">
                             <span className="flex items-center gap-1">
-                                <kbd className="border-border rounded border px-1 py-0.5 text-[10px]">
+                                <kbd className="border-border border px-1 py-0.5 text-[10px]">
                                     &uarr;&darr;
                                 </kbd>
                                 Navigate
                             </span>
                             <span className="flex items-center gap-1">
-                                <kbd className="border-border rounded border px-1 py-0.5 text-[10px]">
+                                <kbd className="border-border border px-1 py-0.5 text-[10px]">
                                     &crarr;
                                 </kbd>
                                 Open
                             </span>
                             <span className="flex items-center gap-1">
-                                <kbd className="border-border rounded border px-1 py-0.5 text-[10px]">
+                                <kbd className="border-border border px-1 py-0.5 text-[10px]">
                                     Esc
                                 </kbd>
                                 Close

@@ -1,0 +1,30 @@
+---
+title: Reading digits
+description: Draw a number and watch a neural network read it.
+date: 2026-12-29
+draft: true
+---
+
+import { DigitReader } from '~/components/digit-net/DigitReader'
+import { LearningTable } from '~/components/digit-net/LearningTable'
+import { NetworkView } from '~/components/digit-net/NetworkView'
+
+I wrote a small neural network from scratch, using only Python and NumPy. It does one thing: it looks at a handwritten digit and tells you which one it is.
+
+<DigitReader client:load />
+
+It learned from 60,000 digits written by other people, and gets 97.3% right on digits it has never seen. Yours is harder. You drew it with a mouse or a finger, not a pen.
+
+## Inside the network
+
+Your digit is 784 pixels. They pass through two layers of nodes, and every node adds up what it receives and decides how strongly to light up. The last layer has one node per digit, and the brightest one is the answer.
+
+There are about 53,000 connections. These are the few that mattered most for your digit.
+
+<NetworkView client:visible />
+
+## Learning
+
+Nobody told the network what a digit looks like. It started with random numbers, guessed, and was nudged a little after every 64 images. Here is what it would have said about your digit along the way, from its first guess to its last.
+
+<LearningTable client:visible />

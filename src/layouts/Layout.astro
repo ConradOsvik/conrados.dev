@@ -1,10 +1,9 @@
 ---
-import { getCollection } from 'astro:content'
-import { ClientRouter } from 'astro:transitions'
-import '~/styles/globals.css'
-import Header from '~/components/layout/Header.astro'
-import Footer from '~/components/layout/Footer.astro'
+import geist from '~/assets/fonts/Geist-Variable.woff2?url'
+import geistPixel from '~/assets/fonts/GeistPixel-Square.woff2?url'
 import { CommandMenu } from '~/components/CommandMenu'
+import { getPosts } from '~/lib/posts'
+import '~/styles/globals.css'
 
 interface Props {
     title?: string
@@ -25,10 +24,7 @@ const {
 const canonicalUrl = Astro.url.href
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY
 
-const allPosts = (await getCollection('blog')).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-)
-const commandMenuPosts = allPosts.map((p) => ({
+const commandMenuPosts = (await getPosts()).map((p) => ({
     title: p.data.title,
     description: p.data.description,
     slug: p.slug,
@@ -70,39 +66,21 @@ const commandMenuPosts = allPosts.map((p) => ({
         <link rel="alternate" type="application/rss+xml" title="Conrad Osvik" href="/rss.xml" />
 
         <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Sora:wght@100..800&family=Geist+Mono:wght@100..900&display=swap"
-            rel="stylesheet"
-        />
+        {
+            [geist, geistPixel].map((href) => (
+                <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+            ))
+        }
 
-        <ClientRouter />
-
-        <!-- Theme (runs before paint to avoid flash, and after view-transition swap) -->
+        <!-- Theme (runs before paint to avoid a flash) -->
         <script is:inline>
-            function applyTheme() {
-                const stored = localStorage.getItem('theme')
-                const prefersDark = window.matchMedia(
-                    '(prefers-color-scheme: dark)'
-                ).matches
-                const theme = stored ?? (prefersDark ? 'dark' : 'light')
-                document.documentElement.classList.toggle('dark', theme === 'dark')
-            }
-            applyTheme()
-            document.addEventListener('astro:after-swap', applyTheme)
-        </script>
-
-        <!-- Skip same-page navigations (Next.js-like behaviour) -->
-        <script is:inline>
-            document.addEventListener('click', function (e) {
-                var link = e.target.closest('a[href]')
-                if (!link) return
-                var url = new URL(link.href, location.origin)
-                if (url.origin === location.origin && url.pathname === location.pathname && !url.hash) {
-                    e.preventDefault()
-                }
-            })
+            document.documentElement.classList.toggle(
+                'dark',
+                (localStorage.getItem('theme') ??
+                    (matchMedia('(prefers-color-scheme: dark)').matches
+                        ? 'dark'
+                        : 'light')) === 'dark'
+            )
         </script>
 
         <!-- PostHog -->
@@ -121,15 +99,31 @@ const commandMenuPosts = allPosts.map((p) => ({
             }
         </script>
     </head>
-    <body
-        class="flex min-h-screen flex-col items-center justify-start font-sans antialiased"
-        style="--font-sora: 'Sora'; --font-geist-mono: 'Geist Mono'; --font-dm-serif-display: 'DM Serif Display';"
-    >
-        <Header transition:persist />
-        <CommandMenu posts={commandMenuPosts} client:load />
-        <main class="flex w-full flex-1 justify-center px-6">
-            <slot />
-        </main>
-        <Footer />
+    <body>
+        <slot />
+        <CommandMenu posts={commandMenuPosts} client:idle />
     </body>
 </html>
+
+<script>
+    // Every key shown in brackets works. It follows the real link, so the
+    // address and the shortcut can't drift apart.
+    window.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.repeat) return
+        if (e.metaKey || e.ctrlKey || e.altKey) return
+        const target = e.target as HTMLElement
+        if (target.closest?.('input, textarea, select, [contenteditable]'))
+            return
+        document
+            .querySelector<HTMLElement>(
+                `[aria-keyshortcuts="${CSS.escape(e.key.toLowerCase())}"]`
+            )
+            ?.click()
+    })
+
+    document.addEventListener('click', (e) => {
+        if (!(e.target as HTMLElement).closest('[data-toggle-theme]')) return
+        const dark = document.documentElement.classList.toggle('dark')
+        localStorage.setItem('theme', dark ? 'dark' : 'light')
+    })
+</script>

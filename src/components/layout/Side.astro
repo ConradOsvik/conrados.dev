@@ -1,0 +1,111 @@
+---
+// Left column on every page but the front: the logo, then the keys
+import Logo from '~/components/ui/logo'
+import { getPosts } from '~/lib/posts'
+
+interface Props {
+    current?: string
+    sections?: { slug: string; text: string }[]
+}
+const { current, sections = [] } = Astro.props
+
+const hasPosts = (await getPosts()).length > 0
+
+const links = [
+    { key: 'h', label: 'Home', href: '/' },
+    ...(hasPosts ? [{ key: 'w', label: 'Writing', href: '/writing' }] : []),
+    { key: 'g', label: 'GitHub', href: 'https://github.com/ConradOsvik' }
+]
+---
+
+<div class="flex flex-col gap-6 text-sm lg:sticky lg:top-10 lg:gap-10 lg:self-start">
+    <a href="/" aria-label="Home" class="self-start">
+        <Logo size={28} />
+    </a>
+    <nav aria-label="Site" class="flex flex-wrap gap-x-5 gap-y-1 lg:flex-col">
+        {
+            links.map(({ key, label, href }) => (
+                <a
+                    href={href}
+                    aria-keyshortcuts={key}
+                    aria-current={label === current ? 'page' : undefined}
+                    class="text-muted-foreground hover:text-foreground aria-[current]:text-foreground flex gap-2 py-0.5 transition-colors"
+                >
+                    <span class="font-mono">[{key}]</span>
+                    {label}
+                </a>
+            ))
+        }
+        <button
+            type="button"
+            data-toggle-theme
+            aria-keyshortcuts="t"
+            class="text-muted-foreground hover:text-foreground flex cursor-pointer gap-2 py-0.5 text-start transition-colors"
+        >
+            <span class="font-mono">[t]</span> Theme
+        </button>
+    </nav>
+    {
+        sections.length > 0 && (
+            <nav aria-label="On this page" class="hidden flex-col gap-1 lg:flex">
+                {sections.map(({ slug, text }, i) => (
+                    <a
+                        href={`#${slug}`}
+                        aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
+                        data-section={slug}
+                        class="text-muted-foreground hover:text-foreground aria-[current]:text-foreground flex gap-2 py-0.5 transition-colors"
+                    >
+                        <span class="font-mono">{i < 9 && `[${i + 1}]`}</span>
+                        <span>{text}</span>
+                    </a>
+                ))}
+            </nav>
+        )
+    }
+</div>
+
+<script>
+    // Mark the section being read
+    const links = [
+        ...document.querySelectorAll<HTMLElement>('[data-section]')
+    ]
+    const headings = links.map((link) =>
+        document.getElementById(link.dataset.section!)
+    )
+    let chosen = -1 // a clicked section stays marked until the next scroll
+
+    function mark() {
+        const root = document.documentElement
+        const room = root.scrollHeight - innerHeight
+        // The reading line moves from the top of the window to the bottom as
+        // the page does, so short last sections get their turn too
+        const line = innerHeight * (0.15 + 0.85 * (room ? scrollY / room : 0))
+        const read = headings.findLastIndex(
+            (h) => h && h.getBoundingClientRect().top <= line
+        )
+        const active = chosen >= 0 ? chosen : read
+        links.forEach((link, i) => {
+            if (i === active) link.setAttribute('aria-current', 'true')
+            else link.removeAttribute('aria-current')
+        })
+    }
+
+    if (links.length) {
+        links.forEach((link, i) =>
+            link.addEventListener('click', () => {
+                chosen = i
+                mark()
+            })
+        )
+        const release = () => (chosen = -1)
+        addEventListener('wheel', release, { passive: true })
+        addEventListener('pointerdown', release) // dragging the scrollbar
+        addEventListener('touchmove', release, { passive: true })
+        addEventListener('keydown', (e) => {
+            if (/^(Arrow|Page|Home|End| )/.test(e.key)) release()
+        })
+        addEventListener('scroll', mark, { passive: true })
+        addEventListener('resize', mark)
+        mark()
+    }
+</script>

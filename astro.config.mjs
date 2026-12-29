@@ -23,6 +23,7 @@ const isDark = ({ type }) => type === 'dark'
 
 export default defineConfig({
     site,
+    prefetch: { prefetchAll: true },
     markdown: {
         // rehypeSlug and rehypeKatex go here so they're included in the MDX
         // pipeline's defaults, alongside the rehype-expressive-code plugin that
@@ -37,82 +38,22 @@ export default defineConfig({
             // Light theme first = default at :root; dark theme scoped to .dark
             themes: ['github-light', 'github-dark-dimmed'],
             useDarkModeMediaQuery: false,
-            themeCssSelector: (theme) =>
-                isDark(theme) ? '.dark' : ':root',
+            themeCssSelector: (theme) => (isDark(theme) ? '.dark' : ':root'),
             defaultProps: {
                 showLineNumbers: false
             },
+            // The rest of the look is in globals.css
             styleOverrides: {
-                borderRadius: '0.5rem',
-                borderWidth: '1px',
+                borderRadius: '0',
+                borderWidth: '0',
                 codeFontFamily:
                     "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
                 codeFontSize: '0.8125rem',
+                // --surface as hex, so code colors get enough contrast on it
                 codeBackground: ({ theme }) =>
-                    isDark(theme)
-                        ? 'oklch(0.15 0.004 60)'
-                        : 'oklch(0.985 0.002 75)',
-                borderColor: ({ theme }) =>
-                    isDark(theme)
-                        ? 'oklch(0.21 0.004 60)'
-                        : 'oklch(0.88 0.004 70)',
-                frames: {
-                    frameBoxShadowCssValue: 'none',
-                    editorBackground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.15 0.004 60)'
-                            : 'oklch(0.985 0.002 75)',
-                    editorTabBarBackground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.12 0.004 60)'
-                            : 'oklch(0.95 0.003 70)',
-                    editorActiveTabBackground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.15 0.004 60)'
-                            : 'oklch(0.985 0.002 75)',
-                    editorTabBarBorderColor: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.21 0.004 60)'
-                            : 'oklch(0.88 0.004 70)',
-                    editorTabBarBorderBottomColor: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.21 0.004 60)'
-                            : 'oklch(0.88 0.004 70)',
-                    editorActiveTabBorderColor: 'transparent',
-                    editorActiveTabIndicatorTopColor: 'transparent',
-                    editorActiveTabIndicatorBottomColor: 'transparent',
-                    inlineButtonForeground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.55 0.003 70)'
-                            : 'oklch(0.45 0.004 60)',
-                    inlineButtonBorderOpacity: '0',
-                    inlineButtonBackgroundIdleOpacity: '0',
-                    inlineButtonBackgroundHoverOrFocusOpacity: '0.08',
-                    tooltipSuccessBackground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.19 0.005 60)'
-                            : 'oklch(0.14 0.004 60)',
-                    tooltipSuccessForeground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.7 0.003 70)'
-                            : 'oklch(0.92 0.003 70)'
-                },
-                textMarkers: {
-                    backgroundOpacity: '25%',
-                    borderOpacity: '50%',
-                    defaultChroma: '30',
-                    lineMarkerAccentWidth: '2px'
-                },
-                lineNumbers: {
-                    foreground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.32 0.004 60)'
-                            : 'oklch(0.68 0.003 70)',
-                    highlightForeground: ({ theme }) =>
-                        isDark(theme)
-                            ? 'oklch(0.45 0.004 60)'
-                            : 'oklch(0.45 0.004 60)'
-                }
+                    isDark(theme) ? '#101010' : '#f2f2f2',
+                frames: { frameBoxShadowCssValue: 'none' },
+                textMarkers: { lineMarkerAccentWidth: '2px' }
             }
         }),
         react(),
