@@ -26,10 +26,10 @@ const posts = await getPosts()
         )}
         <ol class="-mx-3 flex flex-col">
             {
-                posts.map(({ slug, data }, i) => (
+                posts.map(({ id, data }, i) => (
                     <li>
                         <a
-                            href={`/writing/${slug}`}
+                            href={`/writing/${id}`}
                             aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
                             class="row group hover:bg-secondary focus-visible:bg-secondary grid grid-cols-[2.25rem_minmax(0,1fr)] px-3 py-3 text-sm leading-6 sm:grid-cols-[2.25rem_minmax(0,1fr)_auto]"
                         >

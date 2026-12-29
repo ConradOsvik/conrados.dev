@@ -15,10 +15,10 @@ const posts = await getPosts()
 const items: Item[] = [
     { label: 'Home', href: '/' },
     ...(posts.length > 0 ? [{ label: 'Writing', href: '/writing' }] : []),
-    ...posts.map(({ slug, data }) => ({
+    ...posts.map(({ id, data }) => ({
         label: data.title,
         detail: 'Writing',
-        href: `/writing/${slug}`,
+        href: `/writing/${id}`,
         keywords: [data.description, ...(data.tags ?? [])].join(' ')
     })),
     ...projects.map(({ title, description, href }) => ({

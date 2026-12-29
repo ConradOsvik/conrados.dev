@@ -1,19 +1,20 @@
 ---
 import { getImage, Image } from 'astro:assets'
+import { render } from 'astro:content'
 import { DitherScreen } from '~/components/dither/DitherScreen'
 import Page from '~/layouts/Page.astro'
 import { getPosts } from '~/lib/posts'
 
 export async function getStaticPaths() {
     return (await getPosts()).map((post) => ({
-        params: { slug: post.slug },
+        params: { slug: post.id },
         props: { post }
     }))
 }
 
 const { post } = Astro.props
 const { title, description, date, cover, scene } = post.data
-const { Content, headings } = await post.render()
+const { Content, headings } = await render(post)
 
 // Shared links need a full URL to a plain JPEG
 const og = cover && (await getImage({ src: cover, width: 1200, format: 'jpeg' }))

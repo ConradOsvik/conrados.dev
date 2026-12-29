@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
+import { unified } from '@astrojs/markdown-remark'
 import expressiveCode from 'astro-expressive-code'
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers'
 import react from '@astrojs/react'
@@ -24,13 +25,14 @@ const isDark = ({ type }) => type === 'dark'
 export default defineConfig({
     site,
     prefetch: { prefetchAll: true },
+    // Keep the space between inline elements, for screen readers and copying
+    compressHTML: true,
     markdown: {
-        // rehypeSlug and rehypeKatex go here so they're included in the MDX
-        // pipeline's defaults, alongside the rehype-expressive-code plugin that
-        // astro-expressive-code injects into markdown.rehypePlugins.
-        // (Specifying rehypePlugins directly in mdx() would override defaults via ??,
-        // which would drop expressive-code from the MDX pipeline.)
-        rehypePlugins: [rehypeSlug, rehypeKatex]
+        // MDX files use the same plugins
+        processor: unified({
+            remarkPlugins: [remarkGfm, remarkMath],
+            rehypePlugins: [rehypeSlug, rehypeKatex]
+        })
     },
     integrations: [
         expressiveCode({
@@ -57,13 +59,14 @@ export default defineConfig({
             }
         }),
         react(),
-        mdx({
-            syntaxHighlight: false,
-            remarkPlugins: [remarkGfm, remarkMath]
-        }),
+        mdx({ syntaxHighlight: false }),
         sitemap()
     ],
     vite: {
-        plugins: [tailwindcss()]
+        plugins: [tailwindcss()],
+        // Without this, prefixes that Safari still needs are stripped
+        build: {
+            cssTarget: ['chrome111', 'edge111', 'firefox128', 'safari16.4']
+        }
     }
 })
