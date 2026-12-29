@@ -1,35 +1,12 @@
 import { useState } from 'react'
 import { DitherScreen } from '~/components/dither/DitherScreen'
 import type { SceneName } from '~/components/dither/scenes'
-
-interface Project {
-    title: string
-    description: string
-    href: string
-    scene: SceneName
-}
-
-const projects: Project[] = [
-    {
-        title: 'ACDC',
-        description:
-            'My bachelor project for SINTEF. A prototype that finds and outlines rust in photos, and learns from corrections.',
-        href: 'https://github.com/ConradOsvik/ACDC',
-        scene: 'rust'
-    },
-    {
-        title: 'Photon',
-        description:
-            'The backend for TIHLDE, a student organization at NTNU. Built with a team.',
-        href: 'https://github.com/TIHLDE/Photon',
-        scene: 'waves'
-    }
-]
+import { email, github, projects } from '~/lib/site'
 
 const writing = { key: 'w', label: 'Writing', href: '/writing' }
 const links = [
-    { key: 'g', label: 'GitHub', href: 'https://github.com/ConradOsvik' },
-    { key: 'e', label: 'Email', href: 'mailto:conrad.tinius.osvik@gmail.com' }
+    { key: 'g', label: 'GitHub', href: github },
+    { key: 'e', label: 'Email', href: `mailto:${email}` }
 ]
 
 function Key({ children }: { children: string }) {

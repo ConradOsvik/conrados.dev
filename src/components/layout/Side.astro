@@ -2,6 +2,7 @@
 // Left column on every page but the front: the logo, then the keys
 import Logo from '~/components/ui/logo'
 import { getPosts } from '~/lib/posts'
+import { github } from '~/lib/site'
 
 interface Props {
     current?: string
@@ -14,7 +15,7 @@ const hasPosts = (await getPosts()).length > 0
 const links = [
     { key: 'h', label: 'Home', href: '/' },
     ...(hasPosts ? [{ key: 'w', label: 'Writing', href: '/writing' }] : []),
-    { key: 'g', label: 'GitHub', href: 'https://github.com/ConradOsvik' }
+    { key: 'g', label: 'GitHub', href: github }
 ]
 ---
 

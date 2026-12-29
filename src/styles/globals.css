@@ -84,6 +84,9 @@
     body {
         @apply bg-background text-foreground font-sans antialiased;
     }
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
     @media (prefers-reduced-motion: no-preference) {
         html {
             scroll-behavior: smooth;
