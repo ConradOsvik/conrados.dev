@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
+import cloudflare from '@astrojs/cloudflare'
 import { unified } from '@astrojs/markdown-remark'
 import expressiveCode from 'astro-expressive-code'
 import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers'
@@ -24,6 +25,12 @@ const isDark = ({ type }) => type === 'dark'
 
 export default defineConfig({
     site,
+    // Every page is static. The adapter only puts the build where `cf deploy`
+    // looks for it. Vercel still builds the site too, and wants plain files.
+    adapter: process.env.VERCEL
+        ? undefined
+        : cloudflare({ imageService: 'compile' }),
+    session: false, // or the adapter sets up a database for it
     prefetch: { prefetchAll: true },
     // Keep the space between inline elements, for screen readers and copying
     compressHTML: true,
