@@ -1,8 +1,7 @@
 ---
 import geist from '~/assets/fonts/Geist-Variable.woff2?url'
 import geistPixel from '~/assets/fonts/GeistPixel-Square.woff2?url'
-import { CommandMenu } from '~/components/CommandMenu'
-import { getPosts } from '~/lib/posts'
+import CommandMenu from '~/components/CommandMenu.astro'
 import '~/styles/globals.css'
 
 interface Props {
@@ -23,13 +22,6 @@ const {
 
 const canonicalUrl = Astro.url.href
 const posthogKey = import.meta.env.PUBLIC_POSTHOG_KEY
-
-const commandMenuPosts = (await getPosts()).map((p) => ({
-    title: p.data.title,
-    description: p.data.description,
-    slug: p.slug,
-    tags: p.data.tags ?? []
-}))
 ---
 
 <!doctype html>
@@ -101,7 +93,7 @@ const commandMenuPosts = (await getPosts()).map((p) => ({
     </head>
     <body>
         <slot />
-        <CommandMenu posts={commandMenuPosts} client:idle />
+        <CommandMenu />
     </body>
 </html>
 
