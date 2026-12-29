@@ -1,55 +1,68 @@
 ---
-import { getCollection } from 'astro:content'
-import Layout from '~/layouts/Layout.astro'
-import { WritingList } from '~/components/blog/WritingList'
+import Page from '~/layouts/Page.astro'
+import { getPosts } from '~/lib/posts'
 
-const posts = (await getCollection('blog')).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-)
-
-const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort()
-
-const items = posts.map((post) => ({
-    title: post.data.title,
-    description: post.data.description,
-    date: post.data.date.toLocaleDateString('en', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric'
-    }),
-    dateISO: post.data.date.toISOString(),
-    href: `/writing/${post.slug}`,
-    slug: post.slug,
-    tags: post.data.tags ?? [],
-    year: post.data.date.getFullYear()
-}))
+const posts = await getPosts()
 ---
 
-<Layout
+<Page
     title="Writing – Conrad Osvik"
     description="Writing about software, engineering, and things I find interesting."
+    current="Writing"
 >
-    <div class="flex w-full max-w-xl flex-col py-12 gap-8">
-        <div class="flex items-baseline justify-between">
-            <h1 class="typo-headline-md" transition:animate="fade">Writing</h1>
+    <div class="flex flex-col gap-10">
+        <div class="flex items-baseline justify-between gap-4">
+            <h1 class="font-pixel text-4xl leading-none sm:text-5xl">Writing</h1>
             <a
                 href="/rss.xml"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                title="RSS Feed"
+                aria-keyshortcuts="r"
+                class="text-muted-foreground hover:text-foreground flex gap-2 text-sm transition-colors"
             >
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                Subscribe
+                <span class="font-mono">[r]</span> RSS
             </a>
         </div>
-
-        {
-            posts.length === 0 ? (
-                <p class="typo-body-md">No posts yet. Check back soon!</p>
-            ) : (
-                    <WritingList posts={items} allTags={allTags} client:load />
-            )
-        }
+        {posts.length === 0 && (
+            <p class="text-muted-foreground">Nothing here yet.</p>
+        )}
+        <ol class="-mx-3 flex flex-col">
+            {
+                posts.map(({ slug, data }, i) => (
+                    <li>
+                        <a
+                            href={`/writing/${slug}`}
+                            aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
+                            class="row group hover:bg-secondary focus-visible:bg-secondary grid grid-cols-[2.25rem_minmax(0,1fr)] px-3 py-3 text-sm leading-6 sm:grid-cols-[2.25rem_minmax(0,1fr)_auto]"
+                        >
+                            <span class="text-muted-foreground group-hover:text-foreground font-mono transition-colors">
+                                {i < 9 && `[${i + 1}]`}
+                            </span>
+                            <span>
+                                <span class="block font-medium">
+                                    {data.title}
+                                    {data.draft && (
+                                        <span class="text-muted-foreground font-normal">
+                                            (draft)
+                                        </span>
+                                    )}
+                                </span>
+                                <span class="text-muted-foreground block">
+                                    {data.description}
+                                </span>
+                            </span>
+                            <time
+                                datetime={data.date.toISOString()}
+                                class="text-muted-foreground col-start-2 tabular-nums sm:col-start-3"
+                            >
+                                {data.date.toLocaleDateString('en', {
+                                    day: 'numeric',
+                                    month: 'short',
+                                    year: 'numeric'
+                                })}
+                            </time>
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
     </div>
-</Layout>
+</Page>

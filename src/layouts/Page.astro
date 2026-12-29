@@ -1,0 +1,21 @@
+---
+// Every page but the front: keys on the left, content on the right
+import type { ComponentProps } from 'astro/types'
+import Side from '~/components/layout/Side.astro'
+import Layout from './Layout.astro'
+
+type Props = ComponentProps<typeof Layout> & ComponentProps<typeof Side>
+
+const { current, sections, ...head } = Astro.props
+---
+
+<Layout {...head}>
+    <div
+        class="mx-auto grid max-w-(--page) gap-10 px-6 py-10 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16 lg:px-10"
+    >
+        <Side current={current} sections={sections} />
+        <main class="min-w-0">
+            <slot />
+        </main>
+    </div>
+</Layout>
