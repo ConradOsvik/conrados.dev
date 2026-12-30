@@ -162,6 +162,41 @@ const waves: Scene = (time) => (x, y) => {
     return ((sum * sum) / 4) * Math.min(1, fade * 3)
 }
 
+/** A game of four in a row, won on the diagonal. Players take turns. */
+const DROPS = [3, 4, 3, 3, 4, 5, 4, 5, 2, 5, 5]
+const LINE = [2, 6, 8, 10] // the drops that make the winning four
+const TURN = 0.4 // seconds
+const PITCH = 0.27
+const LANDED = DROPS.map((column, i) => {
+    const below = DROPS.slice(0, i).filter((c) => c === column).length
+    return [(column - 3) * PITCH, (2.5 - below) * PITCH]
+})
+const connect: Scene = (time, light) => {
+    const now = time % (DROPS.length * TURN + 2.4)
+    const won = now > DROPS.length * TURN
+    const discs = LANDED.slice(0, Math.floor(now / TURN) + 1).map(
+        ([x, y], i) => [x, Math.min(y, 24 * (now - i * TURN) ** 2 - 1.1)]
+    )
+    return (x, y) => {
+        for (let i = 0; i < discs.length; i++) {
+            const [cx, cy] = discs[i]
+            const d = Math.hypot(x - cx, y - cy)
+            if (d > 0.118) continue
+            const faded = won && !LINE.includes(i) ? 0.35 : 1
+            // The second player has rings
+            if (i % 2) return d > 0.07 ? 0.8 * faded : null
+            const shade = ball(x, y, cx, cy, 0.118, light) ?? 0
+            return (0.4 + 0.6 * shade) * faded
+        }
+        const column = Math.round(x / PITCH)
+        const row = Math.round(y / PITCH - 0.5) + 0.5
+        if (Math.abs(column) > 3 || Math.abs(row) > 2.5) return null
+        const dx = Math.abs(x - column * PITCH)
+        const dy = Math.abs(y - row * PITCH)
+        return Math.max(dx, dy) < 0.018 ? 1 : null
+    }
+}
+
 /** A row of balls, all lit by one lamp: the pointer. For wide screens. */
 const BALLS = [-3.44, -1.72, 0, 1.72, 3.44]
 const balls: Scene = (time, { at }) => {
@@ -185,6 +220,7 @@ export const scenes = {
     rust,
     grades,
     waves,
+    connect,
     balls
 } satisfies Record<string, Scene>
 
