@@ -11,6 +11,13 @@ interface Project {
 
 export const projects: Project[] = [
     {
+        title: 'ConnectZero',
+        description:
+            'Four in a row against an AI that taught itself the game. Runs in your browser.',
+        href: 'https://connect0.osvik.dev',
+        scene: 'connect'
+    },
+    {
         title: 'ACDC',
         description:
             'My bachelor project for SINTEF. A prototype that finds and outlines rust in photos, and learns from corrections.',
