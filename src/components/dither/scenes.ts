@@ -164,7 +164,7 @@ const waves: Scene = (time) => (x, y) => {
 
 /** A game of four in a row, won on the diagonal. Players take turns. */
 const DROPS = [3, 4, 3, 3, 4, 5, 4, 5, 2, 5, 5]
-const LINE = [8, 2, 6, 10] // the drops that make the winning four, in order
+const LINE = [2, 6, 8, 10] // the drops that make the winning four
 const TURN = 0.4 // seconds
 const PITCH = 0.27
 const LANDED = DROPS.map((column, i) => {
@@ -174,25 +174,15 @@ const LANDED = DROPS.map((column, i) => {
 const connect: Scene = (time, light) => {
     const now = time % (DROPS.length * TURN + 2.4)
     const won = now > DROPS.length * TURN
-    // The line through the winning four, drawn from the first to the last
-    const drawn = Math.min(1, (now - DROPS.length * TURN) / 0.4)
-    const [ax, ay] = LANDED[LINE[0]]
-    const [bx, by] = LANDED[LINE[3]]
     const discs = LANDED.slice(0, Math.floor(now / TURN) + 1).map(
         ([x, y], i) => [x, Math.min(y, 24 * (now - i * TURN) ** 2 - 1.1)]
     )
     return (x, y) => {
-        if (won) {
-            const along = (x - ax + ay - y) / (bx - ax + ay - by)
-            const across = Math.abs(x - ax + y - ay) / Math.SQRT2
-            if (along > 0 && along < drawn && across < 0.04) return 1
-        }
         for (let i = 0; i < discs.length; i++) {
             const [cx, cy] = discs[i]
             const d = Math.hypot(x - cx, y - cy)
             if (d > 0.118) continue
-            if (won && LINE.includes(i)) return 1
-            const faded = won ? 0.2 : 1
+            const faded = won && !LINE.includes(i) ? 0.35 : 1
             // The second player has rings
             if (i % 2) return d > 0.07 ? 0.8 * faded : null
             const shade = ball(x, y, cx, cy, 0.118, light) ?? 0
