@@ -16,7 +16,7 @@ const { post } = Astro.props
 const { title, description, date, cover, scene } = post.data
 const { Content, headings } = await render(post)
 
-// Shared links need a full URL to a plain JPEG
+// The cover is used when the post is shared. Without one, /og draws an image.
 const og =
     cover && (await getImage({ src: cover, width: 1200, format: 'jpeg' }))
 ---
@@ -24,7 +24,7 @@ const og =
 <Page
     title={`${title} – Conrad Osvik`}
     description={description}
-    ogImage={og && new URL(og.src, Astro.site).href}
+    ogImage={og?.src ?? `/og/writing/${post.id}.png`}
     ogImageHeight={og?.attributes.height}
     ogType="article"
     current="Writing"

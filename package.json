@@ -52,6 +52,7 @@
         "@types/react-dom": "^19",
         "cf": "^1.4.0",
         "tailwindcss": "^4.3.5",
+        "takumi-js": "^2.26.3",
         "tw-animate-css": "^1.3.8",
         "typescript": "^5",
         "vite-plus": "catalog:"

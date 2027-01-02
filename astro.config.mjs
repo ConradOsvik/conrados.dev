@@ -29,7 +29,10 @@ export default defineConfig({
     // looks for it. Vercel still builds the site too, and wants plain files.
     adapter: process.env.VERCEL
         ? undefined
-        : cloudflare({ imageService: 'compile' }),
+        : cloudflare({
+              imageService: 'compile',
+              prerenderEnvironment: 'node' // to draw the share images
+          }),
     session: false, // or the adapter sets up a database for it
     prefetch: { prefetchAll: true },
     // Keep the space between inline elements, for screen readers and copying
