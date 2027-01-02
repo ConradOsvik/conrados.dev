@@ -13,7 +13,7 @@ export const projects: Project[] = [
     {
         title: 'ConnectZero',
         description:
-            'Four in a row against an AI that taught itself the game. Runs in your browser.',
+            'Connect 4 against an AI that learned by playing against itself. Inspired by AlphaZero.',
         href: 'https://connect0.osvik.dev',
         scene: 'connect'
     },
