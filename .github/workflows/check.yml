@@ -1,0 +1,22 @@
+name: Check
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7.0.1
+            # Installs Node, pnpm, Vite+ and the dependencies
+            - uses: voidzero-dev/setup-vp@v1.23.3
+              with:
+                  node-version: '24'
+                  cache: true
+            # Cloudflare already builds the site for every pull request
+            - run: vp run check
