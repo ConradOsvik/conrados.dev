@@ -15,7 +15,8 @@ const TIME = 5 // seconds into the scene. By now the Connect 4 game is won
 
 /** One frame of a scene, as a PNG with a see-through background. */
 async function picture(name: SceneName) {
-    const shade = scenes[name](TIME, { x: -0.5, y: -0.6, at: null })
+    // Lit from the front, which also keeps the ball in the logo centered
+    const shade = scenes[name](TIME, { x: 0, y: 0, at: null })
     const pixels = Buffer.alloc(CELLS * CELLS * 4)
     for (let row = 0; row < CELLS; row++) {
         for (let col = 0; col < CELLS; col++) {
