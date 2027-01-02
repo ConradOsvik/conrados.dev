@@ -81,35 +81,30 @@ const items: Item[] = [
         aria-label="Results"
         class="max-h-[min(24rem,55dvh)] overflow-y-auto overscroll-contain text-sm leading-6"
     >
-        {
-            items.map(({ label, detail, href, keywords = '' }, i) => {
-                const Row = href ? 'a' : 'button'
-                return (
-                    <Row
-                        id={`command-${i}`}
-                        role="option"
-                        aria-selected="false"
-                        tabindex="-1"
-                        href={href}
-                        type={href ? undefined : 'button'}
-                        data-toggle-theme={href ? undefined : true}
-                        data-search={`${label} ${detail ?? ''} ${keywords}`.toLowerCase()}
-                        class="aria-selected:bg-secondary flex w-full cursor-pointer items-baseline justify-between gap-6 px-4 py-2 text-start"
-                    >
-                        <span class="shrink-0 font-medium">{label}</span>
-                        <span class="text-muted-foreground truncate">
-                            {detail}
-                        </span>
-                    </Row>
-                )
-            })
-        }
+        {items.map(({ label, detail, href, keywords = '' }, i) => {
+            const Row = href ? 'a' : 'button'
+            return (
+                <Row
+                    id={`command-${i}`}
+                    role="option"
+                    aria-selected="false"
+                    tabindex="-1"
+                    href={href}
+                    type={href ? undefined : 'button'}
+                    data-toggle-theme={href ? undefined : true}
+                    data-search={`${label} ${detail ?? ''} ${keywords}`.toLowerCase()}
+                    class="aria-selected:bg-secondary flex w-full cursor-pointer items-baseline justify-between gap-6 px-4 py-2 text-start"
+                >
+                    <span class="shrink-0 font-medium">{label}</span>
+                    <span class="text-muted-foreground truncate">{detail}</span>
+                </Row>
+            )
+        })}
     </div>
     <p
         role="status"
         class="text-muted-foreground px-4 text-sm leading-6 not-empty:py-2"
-    >
-    </p>
+    ></p>
 </dialog>
 
 <script>
@@ -153,7 +148,8 @@ const items: Item[] = [
     input.addEventListener('input', filter)
     input.addEventListener('keydown', (e) => {
         if (e.isComposing) return
-        if (e.key === 'ArrowDown') select(Math.min(selected + 1, shown.length - 1))
+        if (e.key === 'ArrowDown')
+            select(Math.min(selected + 1, shown.length - 1))
         else if (e.key === 'ArrowUp') select(Math.max(selected - 1, 0))
         else if (e.key === 'Enter') shown[selected]?.click()
         else return
@@ -168,7 +164,9 @@ const items: Item[] = [
     })
     // Not mouseenter: rows scrolling under a still pointer shouldn't be selected
     menu.addEventListener('pointermove', (e) => {
-        const row = (e.target as HTMLElement).closest<HTMLElement>('[role=option]')
+        const row = (e.target as HTMLElement).closest<HTMLElement>(
+            '[role=option]'
+        )
         if (row && row !== shown[selected]) select(shown.indexOf(row))
     })
 </script>
