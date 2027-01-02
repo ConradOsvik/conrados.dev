@@ -123,6 +123,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      takumi-js:
+        specifier: ^2.26.3
+        version: 2.26.3(csstype@3.1.3)(react@19.1.0)
       tw-animate-css:
         specifier: ^1.3.8
         version: 1.3.8
@@ -1832,6 +1835,88 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
+  '@takumi-rs/core-darwin-arm64@2.26.3':
+    resolution: {integrity: sha512-Td9GExrkPFK2vXi6IJ/WtU0jA0ma+qleWjob2QQ2pCYf16NNVpxwuy2vFgENIsGW8cqDJ3m14XzFIsWoH31GVg==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@takumi-rs/core-darwin-x64@2.26.3':
+    resolution: {integrity: sha512-m7DbqhnoZ36qaJzesfhmsre79qAq3nuCkocqdbiJwvpBLq8Qqoil+wzSNNM13nJ8jt9xxKqWCpLq4F3DrNsLbA==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@takumi-rs/core-linux-arm64-gnu@2.26.3':
+    resolution: {integrity: sha512-1i0sTFWYglPFxT8y+LTneNc3BOaKy9V6pix0OePwuVLFuIL3tGhCoqgl694SL9Iuxq4PDBo97rOhSg3emiiOAg==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@takumi-rs/core-linux-arm64-musl@2.26.3':
+    resolution: {integrity: sha512-a98XHo53dV+8hMZEbvRYe5402QC9GYDVjKMULRX29yJMwWK3cPHrCXL0wQXwV5UNLMC6EX0sr80gNcmY+dJiWQ==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@takumi-rs/core-linux-x64-gnu@2.26.3':
+    resolution: {integrity: sha512-sG8ubLH2sbIffSxGRppSwno7eG0KES99AspjSWGotzGA1t2nzygKcI8rSbhngpPRSqlgHdh7IdnrDUGQcJyD6g==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@takumi-rs/core-linux-x64-musl@2.26.3':
+    resolution: {integrity: sha512-IbqTaScNvxH0kWGYbS7846trghKp1LaO9p4Qpf9TuhqtSHthAuDodesWxRmMinnlwPvR8xvFPKReoCIqLNHeFA==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@takumi-rs/core-win32-arm64-msvc@2.26.3':
+    resolution: {integrity: sha512-zDsVj8MO/JXTJhKKHDo8K3Nl8K8ZR3s3I5P3Iqf1rvkvNG1TFUv/ORHB2cj6Olqkkd4Wavt5A3TI6/C2hfmMkQ==}
+    engines: {node: '>=18'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@takumi-rs/core-win32-x64-msvc@2.26.3':
+    resolution: {integrity: sha512-yLEe7uCN9mSWP+6gOdZUI/yooYbX0ycLrS/2J/FSen6onoftxOPwHIgI1HKjmuIGgoAydpJAEArCA3oPnhadcA==}
+    engines: {node: '>=18'}
+    cpu: [x64]
+    os: [win32]
+
+  '@takumi-rs/core@2.26.3':
+    resolution: {integrity: sha512-2nctZZXmI87xE3m1V+RnRWHCInA/pOHvDrTKOE+Kmp2hsk6vZBJ94J4V2KpN7g9SzLP/NBYJtrzdt4n9JZ3pZg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      csstype: '*'
+    peerDependenciesMeta:
+      csstype:
+        optional: true
+
+  '@takumi-rs/helpers@2.26.3':
+    resolution: {integrity: sha512-HPNU4t0aq+v27w78DYRf//RMoToaaxYX5q9ZM1mPkZuocQsDE9iMpFH+r7IfdVvUJQoj8jsvw/ZUKBrFMfj7eg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      preact: ^10.0.0 || ^11.0.0
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      preact:
+        optional: true
+      react:
+        optional: true
+
+  '@takumi-rs/wasm@2.26.3':
+    resolution: {integrity: sha512-AmBaWxVf+zNezuCDnHG+z1SBXHQSZr3daQ80W+T/DGQUYnk44ZlAA2nVGg8hvHb8xO2qKYi0vo19iH8BZLwHhQ==}
+    engines: {node: '>=20.19'}
+    peerDependencies:
+      csstype: '*'
+    peerDependenciesMeta:
+      csstype:
+        optional: true
+
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
     engines: {node: '>=18'}
@@ -3490,6 +3575,10 @@ packages:
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
+
+  takumi-js@2.26.3:
+    resolution: {integrity: sha512-QcYb6rmENHUPhWOUW6KdvBYrTA7VtXujNOuhr3VTD0GkW/sLjmrWBTIoLhr76O4slKyieIeiLHvXi6MCY35GBQ==}
+    engines: {node: '>=20.19'}
 
   tapable@2.3.6:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
@@ -5420,6 +5509,60 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       tailwindcss: 4.3.5
       vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.36(typescript@5.9.2))(jiti@2.7.0)(typescript@5.9.2)(yaml@2.9.1)'
+
+  '@takumi-rs/core-darwin-arm64@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-darwin-x64@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-linux-arm64-gnu@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-linux-arm64-musl@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-linux-x64-gnu@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-linux-x64-musl@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-win32-arm64-msvc@2.26.3':
+    optional: true
+
+  '@takumi-rs/core-win32-x64-msvc@2.26.3':
+    optional: true
+
+  '@takumi-rs/core@2.26.3(csstype@3.1.3)(react@19.1.0)':
+    dependencies:
+      '@takumi-rs/helpers': 2.26.3(react@19.1.0)
+    optionalDependencies:
+      '@takumi-rs/core-darwin-arm64': 2.26.3
+      '@takumi-rs/core-darwin-x64': 2.26.3
+      '@takumi-rs/core-linux-arm64-gnu': 2.26.3
+      '@takumi-rs/core-linux-arm64-musl': 2.26.3
+      '@takumi-rs/core-linux-x64-gnu': 2.26.3
+      '@takumi-rs/core-linux-x64-musl': 2.26.3
+      '@takumi-rs/core-win32-arm64-msvc': 2.26.3
+      '@takumi-rs/core-win32-x64-msvc': 2.26.3
+      csstype: 3.1.3
+    transitivePeerDependencies:
+      - preact
+      - react
+
+  '@takumi-rs/helpers@2.26.3(react@19.1.0)':
+    optionalDependencies:
+      react: 19.1.0
+
+  '@takumi-rs/wasm@2.26.3(csstype@3.1.3)(react@19.1.0)':
+    dependencies:
+      '@takumi-rs/helpers': 2.26.3(react@19.1.0)
+    optionalDependencies:
+      csstype: 3.1.3
+    transitivePeerDependencies:
+      - preact
+      - react
 
   '@testing-library/dom@10.4.2':
     dependencies:
@@ -7631,6 +7774,16 @@ snapshots:
   tailwind-merge@3.3.1: {}
 
   tailwindcss@4.3.5: {}
+
+  takumi-js@2.26.3(csstype@3.1.3)(react@19.1.0):
+    dependencies:
+      '@takumi-rs/core': 2.26.3(csstype@3.1.3)(react@19.1.0)
+      '@takumi-rs/helpers': 2.26.3(react@19.1.0)
+      '@takumi-rs/wasm': 2.26.3(csstype@3.1.3)(react@19.1.0)
+    transitivePeerDependencies:
+      - csstype
+      - preact
+      - react
 
   tapable@2.3.6: {}
 

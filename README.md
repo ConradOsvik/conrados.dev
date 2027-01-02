@@ -25,6 +25,7 @@ pnpm format       # format the code
 - `src/components/dither`: the dithered pictures
 - `src/components/digit-net`: the neural network that reads handwritten digits, used in a blog post
 - `src/styles/globals.css`: colors, fonts and text styles
+- `src/lib/og.tsx`: the images that show up when a link is shared, drawn when the site builds
 
 ## Deployment
 
