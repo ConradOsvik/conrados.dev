@@ -12,7 +12,9 @@ const posts = await getPosts()
 >
     <div class="flex flex-col gap-10">
         <div class="flex items-baseline justify-between gap-4">
-            <h1 class="font-pixel text-4xl leading-none sm:text-5xl">Writing</h1>
+            <h1 class="font-pixel text-4xl leading-none sm:text-5xl">
+                Writing
+            </h1>
             <a
                 href="/rss.xml"
                 aria-keyshortcuts="r"
@@ -25,44 +27,42 @@ const posts = await getPosts()
             <p class="text-muted-foreground">Nothing here yet.</p>
         )}
         <ol class="-mx-3 flex flex-col">
-            {
-                posts.map(({ id, data }, i) => (
-                    <li>
-                        <a
-                            href={`/writing/${id}`}
-                            aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
-                            class="row group hover:bg-secondary focus-visible:bg-secondary grid grid-cols-[2.25rem_minmax(0,1fr)] px-3 py-3 text-sm leading-6 sm:grid-cols-[2.25rem_minmax(0,1fr)_auto]"
+            {posts.map(({ id, data }, i) => (
+                <li>
+                    <a
+                        href={`/writing/${id}`}
+                        aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
+                        class="row group hover:bg-secondary focus-visible:bg-secondary grid grid-cols-[2.25rem_minmax(0,1fr)] px-3 py-3 text-sm leading-6 sm:grid-cols-[2.25rem_minmax(0,1fr)_auto]"
+                    >
+                        <span class="text-muted-foreground group-hover:text-foreground font-mono transition-colors">
+                            {i < 9 && `[${i + 1}]`}
+                        </span>
+                        <span>
+                            <span class="block font-medium">
+                                {data.title}
+                                {data.draft && (
+                                    <span class="text-muted-foreground font-normal">
+                                        (draft)
+                                    </span>
+                                )}
+                            </span>
+                            <span class="text-muted-foreground block">
+                                {data.description}
+                            </span>
+                        </span>
+                        <time
+                            datetime={data.date.toISOString()}
+                            class="text-muted-foreground col-start-2 tabular-nums sm:col-start-3"
                         >
-                            <span class="text-muted-foreground group-hover:text-foreground font-mono transition-colors">
-                                {i < 9 && `[${i + 1}]`}
-                            </span>
-                            <span>
-                                <span class="block font-medium">
-                                    {data.title}
-                                    {data.draft && (
-                                        <span class="text-muted-foreground font-normal">
-                                            (draft)
-                                        </span>
-                                    )}
-                                </span>
-                                <span class="text-muted-foreground block">
-                                    {data.description}
-                                </span>
-                            </span>
-                            <time
-                                datetime={data.date.toISOString()}
-                                class="text-muted-foreground col-start-2 tabular-nums sm:col-start-3"
-                            >
-                                {data.date.toLocaleDateString('en', {
-                                    day: 'numeric',
-                                    month: 'short',
-                                    year: 'numeric'
-                                })}
-                            </time>
-                        </a>
-                    </li>
-                ))
-            }
+                            {data.date.toLocaleDateString('en', {
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric'
+                            })}
+                        </time>
+                    </a>
+                </li>
+            ))}
         </ol>
     </div>
 </Page>

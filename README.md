@@ -14,8 +14,7 @@ You need Node 22.23.4 or newer and pnpm.
 pnpm install
 pnpm dev          # start the dev server
 pnpm build        # build the site
-pnpm typecheck    # check types
-pnpm lint         # find common mistakes
+pnpm check        # check types, common mistakes and formatting
 pnpm format       # format the code
 ```
 

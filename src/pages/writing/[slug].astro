@@ -17,7 +17,8 @@ const { title, description, date, cover, scene } = post.data
 const { Content, headings } = await render(post)
 
 // Shared links need a full URL to a plain JPEG
-const og = cover && (await getImage({ src: cover, width: 1200, format: 'jpeg' }))
+const og =
+    cover && (await getImage({ src: cover, width: 1200, format: 'jpeg' }))
 ---
 
 <Page
@@ -30,25 +31,30 @@ const og = cover && (await getImage({ src: cover, width: 1200, format: 'jpeg' })
     sections={headings.filter((h) => h.depth === 2)}
 >
     <article class="flex flex-col gap-8">
-        {
-            cover ? (
-                <Image src={cover} alt="" widths={[704, 1408]} sizes="44rem" class="w-full" />
-            ) : (
-                scene && <DitherScreen scene={scene} aspect={4.2} client:load />
-            )
-        }
+        {cover ? (
+            <Image
+                src={cover}
+                alt=""
+                widths={[704, 1408]}
+                sizes="44rem"
+                class="w-full"
+            />
+        ) : (
+            scene && <DitherScreen scene={scene} aspect={4.2} client:load />
+        )}
         <header class="flex flex-col gap-4">
             <h1 class="font-pixel text-4xl leading-none text-balance sm:text-5xl">
                 {title}
             </h1>
-            <time datetime={date.toISOString()} class="text-muted-foreground text-sm">
-                {
-                    date.toLocaleDateString('en-GB', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric'
-                    })
-                }
+            <time
+                datetime={date.toISOString()}
+                class="text-muted-foreground text-sm"
+            >
+                {date.toLocaleDateString('en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                })}
             </time>
         </header>
         <div class="prose max-w-[42rem]">
